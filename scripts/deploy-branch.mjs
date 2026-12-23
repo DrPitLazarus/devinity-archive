@@ -11,7 +11,7 @@
  *   DEPLOY_BRANCH=deploy
  *
  * Flags:
- *   --skip-build   reuse existing app/build/
+ *   --skip-build   reuse existing build/
  *   --dry-run      stage and commit in temp dir without pushing
  */
 

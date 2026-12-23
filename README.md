@@ -9,7 +9,7 @@ https://devinity-archive.drpitlazar.us
 Run [01_init_isolation.sql](./scripts/sql/01_init_isolation.sql) **once** as a Postgres superuser after replacing the two `CHANGE_ME_*` passwords (and uncommenting `REVOKE CONNECT ON DATABASE your_other_db FROM devinity_reader;`):
 
 ```bash
-psql -U postgres -f app/scripts/sql/01_init_isolation.sql
+psql -U postgres -f scripts/sql/01_init_isolation.sql
 ```
 
 This creates:
@@ -24,15 +24,15 @@ Requires **Python 3.10+** and **`psql`** in `PATH` (zero extra Python dependenci
 
 ```bash
 # Optional dry-run (no Postgres connection required):
-python app/scripts/import_pg.py --dry-run
+python scripts/import_pg.py --dry-run
 
 # Live import (use devinity_importer role; run via SSH tunnel or directly on VPS):
 export IMPORT_DATABASE_URL="postgres://devinity_importer:PASSWORD@HOST:5432/devinity_archive"
-python app/scripts/import_pg.py
+python scripts/import_pg.py
 
 # Verify row counts & DB size:
 export DATABASE_URL="postgres://devinity_reader:PASSWORD@HOST:5432/devinity_archive"
-python app/scripts/verify_db.py
+python scripts/verify_db.py
 ```
 
 Once verified, optionally lock the importer role (or keep it in `IMPORT_DATABASE_URL` when running incremental migrations):
@@ -42,10 +42,9 @@ ALTER ROLE devinity_importer NOLOGIN;
 
 ## 2b. Incremental SQL Migrations (`db:migrate`)
 
-Future schema/summary upgrades live in `app/scripts/migrations/001_*.sql`, tracked in `archive.schema_migrations` (no Drizzle or extra dependencies required — uses the installed `postgres` driver):
+Future schema/summary upgrades live in `scripts/migrations/001_*.sql`, tracked in `archive.schema_migrations` (no Drizzle or extra dependencies required — uses the installed `postgres` driver):
 
 ```bash
-cd app
 pnpm db:status    # list applied vs pending migrations
 pnpm db:migrate   # apply pending migrations (reads IMPORT_DATABASE_URL, falls back to DATABASE_URL)
 ```
@@ -55,7 +54,6 @@ pnpm db:migrate   # apply pending migrations (reads IMPORT_DATABASE_URL, falls b
 ## 3. Local Development
 
 ```bash
-cd app
 cp .env.example .env   # fill in DATABASE_URL (and optional STEAM_API_KEY)
 pnpm install
 pnpm dev
@@ -66,7 +64,6 @@ pnpm dev
 ### Option A: Prebuilt `deploy` branch via `pnpm deploy:push` (recommended for low-RAM VPS)
 Builds locally and force-pushes only `build/`, `package.json`, `pnpm-lock.yaml`, and a runtime-only `Dockerfile` (from `Dockerfile.deploy`) to the `deploy` branch — no Docker Desktop required locally, and Coolify skips Vite/TS builds:
 ```bash
-cd app
 pnpm deploy:push
 # Flags: --skip-build, --dry-run (env: DEPLOY_REMOTE, DEPLOY_BRANCH)
 ```
@@ -80,7 +77,7 @@ In Coolify:
 - **Environment variables:** `DATABASE_URL` (`devinity_reader`), `ORIGIN`, optional `STEAM_API_KEY`.
 
 ### Option B: Build directly on Coolify
-- **Base Directory:** `/app`
+- **Base Directory:** `/`
 - **Build Pack:** `Dockerfile`
 - **Port:** `3000`
 - **Healthcheck path:** `/api/health`

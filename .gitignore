@@ -3,17 +3,13 @@ Old/
 
 # Dependencies & build output
 node_modules/
-app/node_modules/
-app/build/
-app/.svelte-kit/
+build/
+.svelte-kit/
 
 # Environment & secrets
 .env
 .env.*
 !.env.example
-app/.env
-app/.env.*
-!app/.env.example
 
 # Generated data / caches
 /data/

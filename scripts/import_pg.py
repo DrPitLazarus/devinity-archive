@@ -936,7 +936,7 @@ END $$;
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Import Devinity MySQL .sql dumps into PostgreSQL 18")
-    parser.add_argument("--old-dir", type=Path, default=Path(__file__).resolve().parents[2] / "Old", help="Path to Old/ folder")
+    parser.add_argument("--old-dir", type=Path, default=Path(__file__).resolve().parents[1] / "Old", help="Path to Old/ folder")
     parser.add_argument("--database-url", default=os.environ.get("IMPORT_DATABASE_URL") or os.environ.get("DATABASE_URL"), help="Postgres connection URL (use devinity_importer)")
     parser.add_argument("--dry-run", action="store_true", help="Parse and validate all 29 SQL files without connecting to Postgres")
     args = parser.parse_args()

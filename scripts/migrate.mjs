@@ -149,7 +149,7 @@ if (dryRun) {
 
 const url = process.env.IMPORT_DATABASE_URL || process.env.DATABASE_URL;
 if (!url) {
-	console.error('Error: Set IMPORT_DATABASE_URL (recommended) or DATABASE_URL in app/.env or environment.');
+	console.error('Error: Set IMPORT_DATABASE_URL (recommended) or DATABASE_URL in .env or environment.');
 	process.exit(1);
 }
 
