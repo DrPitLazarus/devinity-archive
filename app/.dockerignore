@@ -1,0 +1,11 @@
+node_modules
+.svelte-kit
+build
+.env
+.env.*
+!.env.example
+scripts
+__pycache__
+*.pyc
+*.log
+README.md

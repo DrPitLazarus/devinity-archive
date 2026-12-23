@@ -1,0 +1,11 @@
+import { setArchiveCache } from '#lib/server/http';
+import { isDbConfigured } from '#lib/server/db';
+import { getArchiveMeta } from '#lib/server/db/catalogs';
+import { LOADSCREEN_CREDITS } from '#lib/data/loadscreens';
+import type { PageServerLoad } from './$types';
+
+export const load: PageServerLoad = async ({ setHeaders }) => {
+	const meta = isDbConfigured() ? await getArchiveMeta().catch(() => null) : null;
+	if (meta) setArchiveCache(setHeaders);
+	return { meta, loadscreens: LOADSCREEN_CREDITS };
+};

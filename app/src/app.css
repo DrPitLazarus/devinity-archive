@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-bg-base: #111312;
+	--color-bg-surface: #181b19;
+	--color-bg-elevated: #202421;
+	--color-bg-hover: #272c28;
+	--color-border-subtle: #2c332e;
+	--color-border-strong: #3d463f;
+
+	--color-text-primary: #eef2ec;
+	--color-text-secondary: #a7b1a5;
+	--color-text-muted: #768075;
+
+	/* Devinity Flood green heritage accent */
+	--color-brand: #94cc4b;
+	--color-brand-dim: #6f9e34;
+	--color-brand-deep: #4a6625;
+
+	/* Mode & semantic accents */
+	--color-br: #f59e0b;
+	--color-danger: #ef4444;
+	--color-info: #38bdf8;
+	--color-purple: #a78bfa;
+
+	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+	html {
+		color-scheme: dark;
+		font-family: var(--font-sans);
+		background-color: var(--color-bg-base);
+		color: var(--color-text-primary);
+	}
+
+	body {
+		min-height: 100dvh;
+		background-image:
+			radial-gradient(ellipse 80% 45% at 50% -10%, rgba(148, 204, 75, 0.08), transparent 65%);
+		background-attachment: fixed;
+	}
+
+	.tabular-nums {
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* Refined scrollbars for dense data tables */
+	::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: var(--color-bg-base);
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--color-border-strong);
+		border-radius: 9999px;
+		border: 2px solid var(--color-bg-base);
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #4e5950;
+	}
+}
+
+@layer components {
+	.panel {
+		background-color: var(--color-bg-surface);
+		border: 1px solid var(--color-border-subtle);
+		border-radius: 0.75rem;
+	}
+
+	.panel-elevated {
+		background-color: var(--color-bg-elevated);
+		border: 1px solid var(--color-border-subtle);
+		border-radius: 0.75rem;
+	}
+
+	.badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.125rem 0.5rem;
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.25rem;
+		border-radius: 9999px;
+		border: 1px solid transparent;
+		white-space: nowrap;
+	}
+
+	.input-field {
+		background-color: var(--color-bg-base);
+		border: 1px solid var(--color-border-subtle);
+		border-radius: 0.5rem;
+		color: var(--color-text-primary);
+		padding: 0.45rem 0.75rem;
+		font-size: 0.875rem;
+		transition: border-color 120ms ease, box-shadow 120ms ease;
+	}
+
+	.input-field:focus {
+		outline: none;
+		border-color: var(--color-brand);
+		box-shadow: 0 0 0 2px rgba(148, 204, 75, 0.18);
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		border-radius: 0.5rem;
+		padding: 0.45rem 0.85rem;
+		font-size: 0.875rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+		white-space: nowrap;
+	}
+
+	.btn:disabled {
+		opacity: 0.45;
+		cursor: not-allowed;
+	}
+
+	.btn-primary {
+		background-color: var(--color-brand);
+		color: #0e120c;
+	}
+	.btn-primary:hover:not(:disabled) {
+		background-color: #a5d860;
+	}
+
+	.btn-secondary {
+		background-color: var(--color-bg-elevated);
+		border: 1px solid var(--color-border-subtle);
+		color: var(--color-text-primary);
+	}
+	.btn-secondary:hover:not(:disabled) {
+		background-color: var(--color-bg-hover);
+		border-color: var(--color-border-strong);
+	}
+
+	.btn-ghost {
+		color: var(--color-text-secondary);
+	}
+	.btn-ghost:hover:not(:disabled) {
+		background-color: var(--color-bg-hover);
+		color: var(--color-text-primary);
+	}
+
+	.data-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.875rem;
+	}
+
+	.data-table thead th {
+		text-align: left;
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-text-muted);
+		padding: 0.65rem 0.85rem;
+		border-bottom: 1px solid var(--color-border-subtle);
+		white-space: nowrap;
+	}
+
+	.data-table tbody td {
+		padding: 0.6rem 0.85rem;
+		border-bottom: 1px solid rgba(44, 51, 46, 0.55);
+		vertical-align: middle;
+	}
+
+	.data-table tbody tr:last-child td {
+		border-bottom: none;
+	}
+
+	.data-table tbody tr:hover {
+		background-color: rgba(39, 44, 40, 0.5);
+	}
+}

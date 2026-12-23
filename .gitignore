@@ -1,0 +1,30 @@
+# Original archive dumps and legacy PHP/Vue sources
+Old/
+
+# Dependencies & build output
+node_modules/
+app/node_modules/
+app/build/
+app/.svelte-kit/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+app/.env
+app/.env.*
+!app/.env.example
+
+# Generated data / caches
+/data/
+*.db
+*.sqlite*
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
