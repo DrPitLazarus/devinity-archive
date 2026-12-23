@@ -1,6 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import { isDbConfigured } from '#lib/server/db/index.ts';
 import { searchPlayers, type LeaderboardSort } from '#lib/server/db/players.ts';
+import { getSteamProfilesBatch } from '#lib/server/steam.ts';
 import type { PageServerLoad } from './$types';
 
 const VALID_SORTS: LeaderboardSort[] = [
@@ -19,7 +20,7 @@ const VALID_SORTS: LeaderboardSort[] = [
 
 export const load: PageServerLoad = async ({ url }) => {
 	if (!isDbConfigured()) {
-		return { rows: [], page: 1, pageSize: 25, hasNext: false, q: '', sort: 'playtime' as LeaderboardSort, rank: null, country: '' };
+		return { rows: [], page: 1, pageSize: 25, hasNext: false, q: '', sort: 'playtime' as LeaderboardSort, rank: null, country: '', avatars: {} as Record<string, string> };
 	}
 
 	const q = url.searchParams.get('q') ?? '';
@@ -37,11 +38,19 @@ export const load: PageServerLoad = async ({ url }) => {
 		throw redirect(302, `/players/${res.rows[0].steamid64}`);
 	}
 
+	const ids = res.rows.map((p) => p.steamid64).filter((id): id is string => Boolean(id));
+	const profiles = await getSteamProfilesBatch(ids);
+	const avatars: Record<string, string> = {};
+	for (const [id, p] of Object.entries(profiles)) {
+		avatars[id] = p.avatarmedium || p.avatarfull;
+	}
+
 	return {
 		...res,
 		q,
 		sort,
 		rank,
-		country
+		country,
+		avatars
 	};
 };

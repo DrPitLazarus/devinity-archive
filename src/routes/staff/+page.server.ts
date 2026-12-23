@@ -9,10 +9,12 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
 
 	const all = await getStaffList();
 	const snapshotStaff = all.filter((s) => s.current_viprank >= 5);
-	const historicalStaff = all.filter((s) => s.current_viprank < 5);
+	const historicalStaff = all
+		.filter((s) => s.current_viprank < 5)
+		.sort((a, b) => b.peak_viprank - a.peak_viprank || a.nick.localeCompare(b.nick, undefined, { sensitivity: 'base' }));
 
-	// Optional Steam avatars for snapshot + top historical staff
-	const ids = [...snapshotStaff, ...historicalStaff.slice(0, 60)]
+	// Optional Steam avatars for all snapshot + historical staff (batched 100/request, cached 24h)
+	const ids = [...snapshotStaff, ...historicalStaff]
 		.map((s) => s.steamid64)
 		.filter((id): id is string => Boolean(id));
 	const profiles = await getSteamProfilesBatch(ids);

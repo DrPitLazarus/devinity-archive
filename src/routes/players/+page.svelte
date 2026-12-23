@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Search, Trophy, Clock } from '@lucide/svelte';
+	import SteamAvatar from '#lib/components/SteamAvatar.svelte';
 	import RankBadge from '#lib/components/RankBadge.svelte';
 	import Pagination from '#lib/components/Pagination.svelte';
 	import { VIP_RANKS } from '#lib/data/vipRanks.ts';
@@ -149,17 +150,15 @@
 									{(data.page - 1) * data.pageSize + idx + 1}
 								</td>
 								<td>
-									<div class="flex items-center gap-2 min-w-0">
-										{#if p.nationality}
-											<span class="text-sm" title={p.nationality}>{countryCodeToFlag(p.nationality)}</span>
-										{/if}
+									<div class="flex items-center gap-2.5 min-w-0">
+										<SteamAvatar src={p.steamid64 ? data.avatars[p.steamid64] : null} alt={p.nick || 'Unknown'} size="sm" />
 										<div class="min-w-0">
 											{#if p.steamid64}
 												<a href="/players/{p.steamid64}" class="font-medium text-text-primary hover:text-brand transition-colors">
-													{p.nick || 'Unknown'}
+													{#if p.nationality}<span class="mr-1" title={p.nationality}>{countryCodeToFlag(p.nationality)}</span>{/if}{p.nick || 'Unknown'}
 												</a>
 											{:else}
-												<span class="font-medium text-text-secondary">{p.nick || 'Unknown'}</span>
+												<span class="font-medium text-text-secondary">{#if p.nationality}<span class="mr-1" title={p.nationality}>{countryCodeToFlag(p.nationality)}</span>{/if}{p.nick || 'Unknown'}</span>
 											{/if}
 											<div class="font-mono text-[11px] text-text-muted">{p.steamid}</div>
 										</div>

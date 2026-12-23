@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ArrowLeft, Trophy } from '@lucide/svelte';
+	import SteamAvatar from '#lib/components/SteamAvatar.svelte';
 	import RankBadge from '#lib/components/RankBadge.svelte';
 	import { formatEventName } from '#lib/data/constants.ts';
 	import { countryCodeToFlag, formatDateTime, formatDuration, formatNumber } from '#lib/utils/format.ts';
@@ -120,16 +121,19 @@
 						{const isOpen = $derived(selectedPly === p.ply)}
 						<tr class="cursor-pointer {p.health === 0 ? 'opacity-75' : ''}" onclick={() => (selectedPly = isOpen ? null : p.ply)}>
 							<td>
-								<div class="flex items-center gap-1.5">
-									{#if p.nationality}<span>{countryCodeToFlag(p.nationality)}</span>{/if}
-									{#if p.steamid64}
-										<a href="/players/{p.steamid64}" onclick={(e) => e.stopPropagation()} class="font-medium hover:text-brand">
-											{p.nick}
-										</a>
-									{:else}
-										<span>{p.nick}</span>
-									{/if}
-									<span class="text-[10px] font-mono text-text-muted">Lv.{p.curlvl}</span>
+								<div class="flex items-center gap-2.5">
+									<SteamAvatar src={p.steamid64 ? data.avatars[p.steamid64] : null} alt={p.nick} size="sm" />
+									<div class="flex items-center gap-1.5 min-w-0">
+										{#if p.nationality}<span>{countryCodeToFlag(p.nationality)}</span>{/if}
+										{#if p.steamid64}
+											<a href="/players/{p.steamid64}" onclick={(e) => e.stopPropagation()} class="font-medium hover:text-brand truncate">
+												{p.nick}
+											</a>
+										{:else}
+											<span class="truncate">{p.nick}</span>
+										{/if}
+										<span class="text-[10px] font-mono text-text-muted shrink-0">Lv.{p.curlvl}</span>
+									</div>
 								</div>
 							</td>
 							<td><RankBadge rank={p.curviprank} short /></td>
