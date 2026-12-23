@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Box, X } from '@lucide/svelte';
 	import SvgLineChart from '#lib/components/SvgLineChart.svelte';
-	import { formatCurrency, formatNumber } from '#lib/utils/format';
+	import { formatCurrency, formatNumber } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 

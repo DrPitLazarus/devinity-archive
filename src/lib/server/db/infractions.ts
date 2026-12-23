@@ -1,6 +1,6 @@
 import { getDb } from './index';
 import type { BanRow, InfractionRow } from './types';
-import { steamId64To32 } from '#lib/utils/steamId';
+import { steamId64To32 } from '#lib/utils/steamId.ts';
 
 export async function getActiveBans(params: {
 	q?: string;

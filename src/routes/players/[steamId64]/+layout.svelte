@@ -10,7 +10,7 @@
 		formatDate,
 		formatNumber,
 		formatPlaytime
-	} from '#lib/utils/format';
+	} from '#lib/utils/format.ts';
 
 	let { data, children } = $props();
 
@@ -136,7 +136,7 @@
 
 	<nav class="flex gap-1.5 overflow-x-auto pb-1 border-b border-border-subtle" aria-label="Player sections">
 		{#each tabs as tab}
-			{@const active = tabActive(tab.href, tab.exact)}
+			{const active = $derived(tabActive(tab.href, tab.exact))}
 			<a
 				href={tab.href}
 				class="rounded-t-lg px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap border-b-2 {active

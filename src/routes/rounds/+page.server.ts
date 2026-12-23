@@ -1,5 +1,5 @@
-import { isDbConfigured } from '#lib/server/db';
-import { searchRounds, type RoundSort } from '#lib/server/db/rounds';
+import { isDbConfigured } from '#lib/server/db/index.ts';
+import { searchRounds, type RoundSort } from '#lib/server/db/rounds.ts';
 import type { PageServerLoad } from './$types';
 
 const VALID_SORTS: RoundSort[] = ['id_desc', 'id_asc', 'duration_desc', 'players_desc', 'players_asc'];

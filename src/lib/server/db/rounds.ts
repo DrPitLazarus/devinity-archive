@@ -1,5 +1,5 @@
 import { getDb } from './index';
-import { steamId64To32 } from '#lib/utils/steamId';
+import { steamId64To32 } from '#lib/utils/steamId.ts';
 
 export type RoundSort = 'id_desc' | 'id_asc' | 'duration_desc' | 'players_desc' | 'players_asc';
 

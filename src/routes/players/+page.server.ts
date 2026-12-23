@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import { isDbConfigured } from '#lib/server/db';
-import { searchPlayers, type LeaderboardSort } from '#lib/server/db/players';
+import { isDbConfigured } from '#lib/server/db/index.ts';
+import { searchPlayers, type LeaderboardSort } from '#lib/server/db/players.ts';
 import type { PageServerLoad } from './$types';
 
 const VALID_SORTS: LeaderboardSort[] = [

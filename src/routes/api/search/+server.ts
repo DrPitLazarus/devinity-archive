@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
-import { autocompletePlayers } from '#lib/server/db/players';
-import { isDbConfigured } from '#lib/server/db';
+import { autocompletePlayers } from '#lib/server/db/players.ts';
+import { isDbConfigured } from '#lib/server/db/index.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ url }) => {

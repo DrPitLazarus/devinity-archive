@@ -15,8 +15,8 @@
 		Clock
 	} from '@lucide/svelte';
 	import StatCard from '#lib/components/StatCard.svelte';
-	import { formatCompact, formatNumber, formatPlaytime } from '#lib/utils/format';
-	import { DPL_SNAPSHOT_DATE_LABEL, SNAPSHOT_DATE_LABEL } from '#lib/data/constants';
+	import { formatCompact, formatNumber, formatPlaytime } from '#lib/utils/format.ts';
+	import { DPL_SNAPSHOT_DATE_LABEL, SNAPSHOT_DATE_LABEL } from '#lib/data/constants.ts';
 
 	let { data } = $props();
 	let searchInput = $state('');

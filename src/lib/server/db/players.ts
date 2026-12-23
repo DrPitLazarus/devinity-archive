@@ -1,6 +1,6 @@
 import { getDb } from './index';
 import type { PlayerRow } from './types';
-import { parsePlayerQuery } from '#lib/utils/steamId';
+import { parsePlayerQuery } from '#lib/utils/steamId.ts';
 import { resolveSteamVanity } from '../steam';
 
 export type LeaderboardSort =

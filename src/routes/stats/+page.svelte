@@ -3,8 +3,8 @@
 	import StatCard from '#lib/components/StatCard.svelte';
 	import SvgBarChart from '#lib/components/SvgBarChart.svelte';
 	import SvgLineChart from '#lib/components/SvgLineChart.svelte';
-	import { formatEventName } from '#lib/data/constants';
-	import { formatCompact, formatCurrency, formatNumber, formatPlaytime } from '#lib/utils/format';
+	import { formatEventName } from '#lib/data/constants.ts';
+	import { formatCompact, formatCurrency, formatNumber, formatPlaytime } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 

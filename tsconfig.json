@@ -8,10 +8,6 @@
 	"include": ["src", "test", "*"],
 	"exclude": ["src/service-worker", "node_modules", "build", "scripts"],
 	"compilerOptions": {
-		"strict": true,
-		"paths": {
-			"#lib": ["./src/lib"],
-			"#lib/*": ["./src/lib/*"]
-		}
+		"strict": true
 	}
 }

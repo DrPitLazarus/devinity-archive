@@ -2,7 +2,7 @@
 	import StatCard from '#lib/components/StatCard.svelte';
 	import SvgBarChart from '#lib/components/SvgBarChart.svelte';
 	import Pagination from '#lib/components/Pagination.svelte';
-	import { formatDate, formatDateTime, formatDuration, formatNumber, formatPlaytime } from '#lib/utils/format';
+	import { formatDate, formatDateTime, formatDuration, formatNumber, formatPlaytime } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 

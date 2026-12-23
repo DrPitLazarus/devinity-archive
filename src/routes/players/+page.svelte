@@ -3,14 +3,14 @@
 	import { Search, Trophy, Clock } from '@lucide/svelte';
 	import RankBadge from '#lib/components/RankBadge.svelte';
 	import Pagination from '#lib/components/Pagination.svelte';
-	import { VIP_RANKS } from '#lib/data/vipRanks';
+	import { VIP_RANKS } from '#lib/data/vipRanks.ts';
 	import {
 		countryCodeToFlag,
 		formatCurrency,
 		formatDate,
 		formatNumber,
 		formatPlaytime
-	} from '#lib/utils/format';
+	} from '#lib/utils/format.ts';
 
 	let { data } = $props();
 

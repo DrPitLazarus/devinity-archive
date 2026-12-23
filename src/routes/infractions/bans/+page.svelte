@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import Pagination from '#lib/components/Pagination.svelte';
-	import { formatDate, formatDateTime, formatNumber } from '#lib/utils/format';
-	import { parseAdminLabel } from '#lib/utils/steamId';
+	import { formatDate, formatDateTime, formatNumber } from '#lib/utils/format.ts';
+	import { parseAdminLabel } from '#lib/utils/steamId.ts';
 
 	let { data } = $props();
 	let q = $state('');
@@ -66,7 +66,7 @@
 						<tr><td colspan="5" class="py-10 text-center text-text-muted">No matching bans.</td></tr>
 					{:else}
 						{#each data.rows as b}
-							{@const admin = parseAdminLabel(b.clean_admin)}
+							{const admin = $derived(parseAdminLabel(b.clean_admin))}
 							<tr class="cursor-pointer" onclick={() => (expanded = expanded === b.steamid ? null : b.steamid)}>
 								<td>
 									{#if b.steamid64}

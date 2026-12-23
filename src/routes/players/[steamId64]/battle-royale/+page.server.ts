@@ -3,8 +3,8 @@ import {
 	getPlayerBrCoinTransactions,
 	getPlayerBrCombat,
 	getPlayerBrItems
-} from '#lib/server/db/players';
-import { BR_ACHIEVEMENTS } from '#lib/data/achievementsBr';
+} from '#lib/server/db/players.ts';
+import { BR_ACHIEVEMENTS } from '#lib/data/achievementsBr.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent, url }) => {

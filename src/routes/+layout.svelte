@@ -48,7 +48,7 @@
 
 				<nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
 					{#each navLinks as link}
-						{@const active = isActive(link.href, link.match)}
+						{const active = $derived(isActive(link.href, link.match))}
 						<a
 							href={link.href}
 							class="rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors {active
@@ -84,7 +84,7 @@
 				<GlobalSearch />
 				<nav class="grid grid-cols-2 gap-1.5">
 					{#each navLinks as link}
-						{@const active = isActive(link.href, link.match)}
+						{const active = $derived(isActive(link.href, link.match))}
 						<a
 							href={link.href}
 							onclick={() => (mobileOpen = false)}

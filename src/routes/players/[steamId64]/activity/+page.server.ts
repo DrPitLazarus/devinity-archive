@@ -1,4 +1,4 @@
-import { getPlayerActivity } from '#lib/server/db/players';
+import { getPlayerActivity } from '#lib/server/db/players.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent, url }) => {

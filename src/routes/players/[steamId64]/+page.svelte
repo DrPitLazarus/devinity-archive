@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatCurrency, formatDateTime, formatNumber, formatPlaytime } from '#lib/utils/format';
+	import { formatCurrency, formatDateTime, formatNumber, formatPlaytime } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 

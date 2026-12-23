@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import Pagination from '#lib/components/Pagination.svelte';
-	import { formatDate, formatDateTime } from '#lib/utils/format';
+	import { formatDate, formatDateTime } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 

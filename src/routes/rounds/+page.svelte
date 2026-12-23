@@ -2,8 +2,8 @@
 	import { goto } from '$app/navigation';
 	import { Swords } from '@lucide/svelte';
 	import Pagination from '#lib/components/Pagination.svelte';
-	import { FLOOD_EVENTS, FLOOD_SERVERS, formatEventName } from '#lib/data/constants';
-	import { formatDateTime, formatDuration, formatNumber } from '#lib/utils/format';
+	import { FLOOD_EVENTS, FLOOD_SERVERS, formatEventName } from '#lib/data/constants.ts';
+	import { formatDateTime, formatDuration, formatNumber } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 

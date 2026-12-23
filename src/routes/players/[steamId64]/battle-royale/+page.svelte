@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Check, Eye, EyeOff } from '@lucide/svelte';
 	import StatCard from '#lib/components/StatCard.svelte';
-	import { formatBrItemName, formatDateTime, formatNumber } from '#lib/utils/format';
+	import { formatBrItemName, formatDateTime, formatNumber } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 	let revealHidden = $state(false);

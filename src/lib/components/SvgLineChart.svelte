@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatCompact, formatNumber } from '#lib/utils/format';
+	import { formatCompact, formatNumber } from '#lib/utils/format.ts';
 
 	interface Point {
 		label: string;

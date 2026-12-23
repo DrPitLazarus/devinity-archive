@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { checkDbHealth } from '#lib/server/db';
+import { checkDbHealth } from '#lib/server/db/index.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async () => {

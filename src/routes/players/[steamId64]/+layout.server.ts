@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { getPlayerSummary } from '#lib/server/db/players';
-import { getSteamBans, getSteamProfile } from '#lib/server/steam';
+import { getPlayerSummary } from '#lib/server/db/players.ts';
+import { getSteamBans, getSteamProfile } from '#lib/server/steam.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ params }) => {

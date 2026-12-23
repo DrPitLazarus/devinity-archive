@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Check, Eye, EyeOff } from '@lucide/svelte';
-	import { formatEventName } from '#lib/data/constants';
-	import { formatCurrency, formatDateTime, formatDuration, formatNumber } from '#lib/utils/format';
+	import { formatEventName } from '#lib/data/constants.ts';
+	import { formatCurrency, formatDateTime, formatDuration, formatNumber } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 	let revealHidden = $state(false);
@@ -190,7 +190,7 @@
 							<tr><td colspan="9" class="py-10 text-center text-text-muted">No recent round records.</td></tr>
 						{:else}
 							{#each data.recentRounds as r}
-								{@const profit = Number(r.moneyearned) - Number(r.moneyspent)}
+								{const profit = $derived(Number(r.moneyearned) - Number(r.moneyspent))}
 								<tr>
 									<td class="font-mono"><a href="/rounds/{r.round}" class="text-brand hover:underline">#{r.round}</a></td>
 									<td class="font-mono text-xs text-text-muted">{formatDateTime(r.date)}</td>

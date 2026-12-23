@@ -1,6 +1,6 @@
-import { setArchiveCache } from '#lib/server/http';
-import { isDbConfigured } from '#lib/server/db';
-import { getFullServerStats } from '#lib/server/db/stats';
+import { setArchiveCache } from '#lib/server/http.ts';
+import { isDbConfigured } from '#lib/server/db/index.ts';
+import { getFullServerStats } from '#lib/server/db/stats.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ setHeaders }) => {

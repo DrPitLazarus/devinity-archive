@@ -1,5 +1,5 @@
-import { isDbConfigured } from '#lib/server/db';
-import { getActiveBans } from '#lib/server/db/infractions';
+import { isDbConfigured } from '#lib/server/db/index.ts';
+import { getActiveBans } from '#lib/server/db/infractions.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { ArrowLeft, Trophy } from '@lucide/svelte';
 	import RankBadge from '#lib/components/RankBadge.svelte';
-	import { formatEventName } from '#lib/data/constants';
-	import { countryCodeToFlag, formatDateTime, formatDuration, formatNumber } from '#lib/utils/format';
+	import { formatEventName } from '#lib/data/constants.ts';
+	import { countryCodeToFlag, formatDateTime, formatDuration, formatNumber } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 	let selectedPly = $state<number | null>(null);
@@ -84,7 +84,7 @@
 			</div>
 		{/if}
 		{#if topProfit}
-			{@const pval = Number(topProfit.moneyearned) - Number(topProfit.moneyspent)}
+			{const pval = $derived(Number(topProfit.moneyearned) - Number(topProfit.moneyspent))}
 			{#if pval > 0}
 				<div class="panel p-4">
 					<div class="text-xs uppercase tracking-wider text-text-muted">Most Profit</div>
@@ -117,7 +117,7 @@
 				</thead>
 				<tbody>
 					{#each data.players as p}
-						{@const isOpen = selectedPly === p.ply}
+						{const isOpen = $derived(selectedPly === p.ply)}
 						<tr class="cursor-pointer {p.health === 0 ? 'opacity-75' : ''}" onclick={() => (selectedPly = isOpen ? null : p.ply)}>
 							<td>
 								<div class="flex items-center gap-1.5">
@@ -142,8 +142,8 @@
 							<td class="text-xs text-text-muted">{p.teamname ?? '—'}</td>
 						</tr>
 						{#if isOpen}
-							{@const pProps = propsFor(p.ply)}
-							{@const pWeps = weaponsFor(p.ply)}
+							{const pProps = $derived(propsFor(p.ply))}
+							{const pWeps = $derived(weaponsFor(p.ply))}
 							<tr class="bg-bg-elevated/40">
 								<td colspan="9" class="p-4">
 									<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">

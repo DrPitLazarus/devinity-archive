@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getVipRank } from '#lib/data/vipRanks';
+	import { getVipRank } from '#lib/data/vipRanks.ts';
 
 	interface Props {
 		rank: number | null | undefined;

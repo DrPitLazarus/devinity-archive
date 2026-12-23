@@ -1,7 +1,7 @@
-import { setArchiveCache } from '#lib/server/http';
-import { isDbConfigured } from '#lib/server/db';
-import { getStaffList } from '#lib/server/db/catalogs';
-import { getSteamProfilesBatch } from '#lib/server/steam';
+import { setArchiveCache } from '#lib/server/http.ts';
+import { isDbConfigured } from '#lib/server/db/index.ts';
+import { getStaffList } from '#lib/server/db/catalogs.ts';
+import { getSteamProfilesBatch } from '#lib/server/steam.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ setHeaders }) => {

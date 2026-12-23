@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Crosshair } from '@lucide/svelte';
 	import RankBadge from '#lib/components/RankBadge.svelte';
-	import { formatCurrency, formatNumber } from '#lib/utils/format';
+	import { formatCurrency, formatNumber } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 	let mode = $state<'flood' | 'br'>('flood');

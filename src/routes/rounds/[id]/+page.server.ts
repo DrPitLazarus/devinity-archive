@@ -1,6 +1,6 @@
-import { setArchiveCache } from '#lib/server/http';
+import { setArchiveCache } from '#lib/server/http.ts';
 import { error } from '@sveltejs/kit';
-import { getRoundDetails } from '#lib/server/db/rounds';
+import { getRoundDetails } from '#lib/server/db/rounds.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params, setHeaders }) => {

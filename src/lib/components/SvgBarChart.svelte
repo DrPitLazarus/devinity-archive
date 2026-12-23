@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatNumber, formatCompact } from '#lib/utils/format';
+	import { formatNumber, formatCompact } from '#lib/utils/format.ts';
 
 	interface Item {
 		label: string;
@@ -22,7 +22,7 @@
 {:else if horizontal}
 	<div class="flex flex-col gap-2.5">
 		{#each items as item}
-			{@const pct = Math.max(1.5, (item.value / maxVal) * 100)}
+			{const pct = $derived(Math.max(1.5, (item.value / maxVal) * 100))}
 			<div class="grid grid-cols-[minmax(90px,135px)_1fr_auto] items-center gap-3 text-xs">
 				<span class="truncate text-text-secondary" title={item.label}>{item.label}</span>
 				<div class="h-3 rounded-full bg-bg-base overflow-hidden border border-border-subtle/50">
@@ -40,7 +40,7 @@
 {:else}
 	<div class="flex items-end gap-2 h-44 pt-4">
 		{#each items as item}
-			{@const pct = Math.max(2, (item.value / maxVal) * 100)}
+			{const pct = $derived(Math.max(2, (item.value / maxVal) * 100))}
 			<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end min-w-0">
 				<span class="text-[11px] font-mono tabular-nums text-text-secondary">
 					{formatCompact(item.value)}

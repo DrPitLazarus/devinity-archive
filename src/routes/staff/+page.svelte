@@ -2,7 +2,7 @@
 	import { ShieldCheck } from '@lucide/svelte';
 	import SteamAvatar from '#lib/components/SteamAvatar.svelte';
 	import RankBadge from '#lib/components/RankBadge.svelte';
-	import { countryCodeToFlag, formatDate, formatNumber } from '#lib/utils/format';
+	import { countryCodeToFlag, formatDate, formatNumber } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 </script>

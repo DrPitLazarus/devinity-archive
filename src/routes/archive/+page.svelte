@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Archive, ExternalLink } from '@lucide/svelte';
-	import { formatDateTime, formatNumber } from '#lib/utils/format';
-	import { DPL_SNAPSHOT_DATE_LABEL, SNAPSHOT_DATE_LABEL } from '#lib/data/constants';
+	import { formatDateTime, formatNumber } from '#lib/utils/format.ts';
+	import { DPL_SNAPSHOT_DATE_LABEL, SNAPSHOT_DATE_LABEL } from '#lib/data/constants.ts';
 
 	let { data } = $props();
 

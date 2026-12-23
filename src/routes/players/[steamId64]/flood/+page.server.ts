@@ -5,8 +5,8 @@ import {
 	getPlayerFloodOwnedWeapons,
 	getPlayerFloodRecentRounds,
 	getPlayerTokenTransactions
-} from '#lib/server/db/players';
-import { FM_ACHIEVEMENTS } from '#lib/data/achievementsFm';
+} from '#lib/server/db/players.ts';
+import { FM_ACHIEVEMENTS } from '#lib/data/achievementsFm.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent, url }) => {

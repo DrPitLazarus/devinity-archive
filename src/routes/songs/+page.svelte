@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Music, ExternalLink, ThumbsUp, ThumbsDown } from '@lucide/svelte';
-	import { decodePhaseMask } from '#lib/data/constants';
-	import { formatDate, formatDateTime, formatDuration } from '#lib/utils/format';
+	import { decodePhaseMask } from '#lib/data/constants.ts';
+	import { formatDate, formatDateTime, formatDuration } from '#lib/utils/format.ts';
 
 	let { data } = $props();
 	let tab = $state<'normal' | 'summer' | 'requests' | 'logs'>('normal');
