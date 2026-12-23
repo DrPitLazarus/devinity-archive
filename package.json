@@ -16,7 +16,7 @@
 		"start": "node --env-file-if-exists=.env build",
 		"db:migrate": "node --env-file-if-exists=.env ./scripts/migrate.mjs",
 		"db:status": "node --env-file-if-exists=.env ./scripts/migrate.mjs --status",
-		"deploy:push": "node ./scripts/deploy-branch.mjs",
+		"deploy:push": "node ./scripts/deploy-branch.js",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},
