@@ -2,7 +2,7 @@
 FROM node:26-alpine AS builder
 WORKDIR /app
 
-RUN corepack enable && corepack prepare pnpm@11 --activate
+RUN npm install -g pnpm@11 && npm cache clean --force
 
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
@@ -19,7 +19,7 @@ ENV NODE_ENV=production \
     PORT=3000 \
     NODE_OPTIONS="--max-old-space-size=160"
 
-RUN corepack enable && corepack prepare pnpm@11 --activate
+RUN npm install -g pnpm@11 && npm cache clean --force
 
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --prod --frozen-lockfile && pnpm store prune || true
